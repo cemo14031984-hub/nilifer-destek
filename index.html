@@ -19,9 +19,7 @@
         <span>Nilifer Destek</span>
       </a>
       <span class="domain-name">nilifereyardim</span>
-      <button class="small-button basket-button" id="openBasket" type="button">
-        Sepet <span id="basketCount">0</span>
-      </button>
+      <a class="small-button" href="#bagis">Bağış Yap</a>
     </header>
 
     <main>
@@ -124,13 +122,6 @@
             <code id="iban">TR48 7291 0654 4512 6258 11</code>
             <button class="copy-button" id="copyIban" type="button">Kopyala</button>
           </div>
-          <div class="payment-code" id="paymentCodeBox" hidden>
-            <span>Havale açıklama kodunuz</span>
-            <div>
-              <strong id="paymentCode">-</strong>
-              <button class="copy-button" id="copyCode" type="button">Kodu Kopyala</button>
-            </div>
-          </div>
           <p class="warning">
             Gönderim yapmadan önce kampanyanın yetkili kişi tarafından doğrulandığından emin olun.
           </p>
@@ -142,25 +133,6 @@
       <p>Elif Nilifer için sınıf dayanışma kampanyası</p>
       <p>Bağışla ilgili sorular için kampanya yetkilisine ulaşın.</p>
     </footer>
-
-    <div class="basket-backdrop" id="basketBackdrop" hidden></div>
-    <aside class="basket-panel" id="basketPanel" aria-hidden="true" aria-label="Sepet">
-      <div class="basket-header">
-        <div>
-          <span class="eyebrow">Seçtikleriniz</span>
-          <h2>Destek Sepeti</h2>
-        </div>
-        <button class="close-basket" id="closeBasket" type="button" aria-label="Sepeti kapat">×</button>
-      </div>
-      <div class="basket-items" id="basketItems"></div>
-      <div class="basket-footer">
-        <div class="basket-total">
-          <span>Önerilen toplam</span>
-          <strong id="basketTotal">0 TL</strong>
-        </div>
-        <button class="primary-button basket-pay" id="goPayment" type="button">Ödeme Kodunu Oluştur</button>
-      </div>
-    </aside>
 
     <div class="toast" id="toast" role="status" aria-live="polite">IBAN kopyalandı</div>
     <script src="script.js"></script>
