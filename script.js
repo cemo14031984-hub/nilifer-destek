@@ -116,15 +116,111 @@ document.addEventListener("keydown", (event) => {
 optionGrid.addEventListener("click", (event) => {
   const item = event.target.closest(".option-item");
   if (!item) return;
-  document.querySelector("#bagis").scrollIntoView({ behavior: "smooth" });
+  addToBasket(
+    item.querySelector("span").textContent,
+    item.querySelector("strong").textContent
+  );
   closeOptions();
-  toast.textContent = `${item.dataset.choice} seçildi`;
+  toast.textContent = "Sepete ekledi";
   toast.classList.add("visible");
   window.setTimeout(() => {
     toast.classList.remove("visible");
     toast.textContent = "IBAN kopyalandı";
   }, 2200);
 });
+
+const basketButton = document.querySelector("#basketButton");
+const basketCount = document.querySelector("#basketCount");
+const basketPopover = document.querySelector("#basketPopover");
+const basketItems = document.querySelector("#basketItems");
+const basketTotal = document.querySelector("#basketTotal");
+const basketKey = "nilifer-sepet";
+
+let basket = JSON.parse(localStorage.getItem(basketKey) || "[]");
+
+function getPriceRangeAverage(priceText) {
+  const numbers = priceText
+    .replace(/\./g, "")
+    .match(/\d+/g);
+  if (!numbers) return 0;
+  const values = numbers.map(Number);
+  return values.length > 1
+    ? Math.round((values[0] + values[1]) / 2)
+    : values[0];
+}
+
+function saveBasket() {
+  localStorage.setItem(basketKey, JSON.stringify(basket));
+  renderBasket();
+}
+
+function addToBasket(name, priceText) {
+  basket.push({
+    id: `${Date.now()}-${basket.length}`,
+    name,
+    priceText,
+    averagePrice: getPriceRangeAverage(priceText)
+  });
+  saveBasket();
+  openBasket();
+}
+
+function renderBasket() {
+  basketCount.textContent = basket.length;
+  const total = basket.reduce((sum, item) => sum + item.averagePrice, 0);
+  basketTotal.textContent = `${total.toLocaleString("tr-TR")} TL`;
+
+  if (!basket.length) {
+    basketItems.innerHTML = '<p class="basket-empty">Sepetiniz henüz boş.</p>';
+    return;
+  }
+
+  basketItems.innerHTML = basket.map((item) => `
+    <div class="basket-item">
+      <div>
+        <div class="basket-item-name">${item.name}</div>
+        <div class="basket-item-price">${item.priceText}</div>
+      </div>
+      <button class="basket-remove" type="button" data-remove-basket="${item.id}" aria-label="${item.name} ürününü kaldır">×</button>
+    </div>
+  `).join("");
+}
+
+function openBasket() {
+  basketPopover.classList.add("open");
+  basketPopover.setAttribute("aria-hidden", "false");
+}
+
+function closeBasket() {
+  basketPopover.classList.remove("open");
+  basketPopover.setAttribute("aria-hidden", "true");
+}
+
+basketButton.addEventListener("click", () => {
+  if (basketPopover.classList.contains("open")) closeBasket();
+  else openBasket();
+});
+
+document.querySelector("#closeBasket").addEventListener("click", closeBasket);
+
+basketItems.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-remove-basket]");
+  if (!button) return;
+  basket = basket.filter((item) => item.id !== button.dataset.removeBasket);
+  saveBasket();
+});
+
+document.addEventListener("click", (event) => {
+  if (
+    basketPopover.classList.contains("open") &&
+    !basketPopover.contains(event.target) &&
+    !basketButton.contains(event.target)
+  ) {
+    closeBasket();
+  }
+});
+
+renderBasket();
 
 supportOptions.forEach((option) => {
   option.addEventListener("click", () => {

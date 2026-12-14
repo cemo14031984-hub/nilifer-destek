@@ -19,7 +19,9 @@
         <span>Nilifer Destek</span>
       </a>
       <span class="domain-name">nilifereyardim</span>
-      <a class="small-button" href="#bagis">Bağış Yap</a>
+      <button class="small-button basket-button" id="basketButton" type="button" aria-label="Sepeti aç">
+        Sepet <span id="basketCount">0</span>
+      </button>
     </header>
 
     <main>
@@ -128,6 +130,18 @@
         </div>
       </section>
     </main>
+
+    <div class="basket-popover" id="basketPopover" aria-hidden="true">
+      <div class="basket-popover-header">
+        <strong>Sepet</strong>
+        <button id="closeBasket" type="button" aria-label="Sepeti kapat">×</button>
+      </div>
+      <div class="basket-items" id="basketItems"></div>
+      <div class="basket-total">
+        <span>Seçilen ihtiyaçlar</span>
+        <strong id="basketTotal">0 TL</strong>
+      </div>
+    </div>
 
     <footer>
       <p>Elif Nilifer için sınıf dayanışma kampanyası</p>
