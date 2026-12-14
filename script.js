@@ -116,15 +116,133 @@ document.addEventListener("keydown", (event) => {
 optionGrid.addEventListener("click", (event) => {
   const item = event.target.closest(".option-item");
   if (!item) return;
-  document.querySelector("#bagis").scrollIntoView({ behavior: "smooth" });
+  addToBasket(item.querySelector("span").textContent, item.querySelector("strong").textContent);
   closeOptions();
-  toast.textContent = `${item.dataset.choice} seçildi`;
+  toast.textContent = "Sepete eklendi";
   toast.classList.add("visible");
   window.setTimeout(() => {
     toast.classList.remove("visible");
     toast.textContent = "IBAN kopyalandı";
   }, 2200);
 });
+
+const basketPanel = document.querySelector("#basketPanel");
+const basketBackdrop = document.querySelector("#basketBackdrop");
+const basketItems = document.querySelector("#basketItems");
+const basketCount = document.querySelector("#basketCount");
+const basketTotal = document.querySelector("#basketTotal");
+const basketKey = "nilifer-destek-sepet";
+
+let basket = JSON.parse(localStorage.getItem(basketKey) || "[]");
+
+function priceFromRange(priceText) {
+  const numbers = priceText.match(/\d[\d.]*/g);
+  if (!numbers) return 0;
+  const values = numbers.map((value) => Number(value.replace(".", "")));
+  return values.length > 1
+    ? Math.round((values[0] + values[1]) / 2)
+    : values[0];
+}
+
+function saveBasket() {
+  localStorage.setItem(basketKey, JSON.stringify(basket));
+  renderBasket();
+}
+
+function addToBasket(name, priceText) {
+  const existing = basket.find((item) => item.name === name);
+  if (existing) {
+    existing.quantity += 1;
+  } else {
+    basket.push({ name, priceText, price: priceFromRange(priceText), quantity: 1 });
+  }
+  saveBasket();
+  openBasket();
+}
+
+function renderBasket() {
+  const count = basket.reduce((sum, item) => sum + item.quantity, 0);
+  const total = basket.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  basketCount.textContent = count;
+  basketTotal.textContent = `${total.toLocaleString("tr-TR")} TL`;
+
+  if (!basket.length) {
+    basketItems.innerHTML = '<p class="basket-empty">Sepetiniz henüz boş.</p>';
+    return;
+  }
+
+  basketItems.innerHTML = basket.map((item, index) => `
+    <div class="basket-item">
+      <div>
+        <div class="basket-item-name">${item.name}</div>
+        <div class="basket-item-price">${item.priceText} · orta tutar ${item.price} TL</div>
+      </div>
+      <strong>${(item.price * item.quantity).toLocaleString("tr-TR")} TL</strong>
+      <div class="basket-controls">
+        <button type="button" data-basket-action="decrease" data-index="${index}" aria-label="Adet azalt">−</button>
+        <strong>${item.quantity}</strong>
+        <button type="button" data-basket-action="increase" data-index="${index}" aria-label="Adet artır">+</button>
+        <button class="basket-remove" type="button" data-basket-action="remove" data-index="${index}">Kaldır</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function openBasket() {
+  basketPanel.classList.add("open");
+  basketPanel.setAttribute("aria-hidden", "false");
+  basketBackdrop.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+
+function closeBasket() {
+  basketPanel.classList.remove("open");
+  basketPanel.setAttribute("aria-hidden", "true");
+  basketBackdrop.hidden = true;
+  document.body.style.overflow = "";
+}
+
+document.querySelector("#openBasket").addEventListener("click", openBasket);
+document.querySelector("#closeBasket").addEventListener("click", closeBasket);
+basketBackdrop.addEventListener("click", closeBasket);
+
+basketItems.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-basket-action]");
+  if (!button) return;
+  const index = Number(button.dataset.index);
+  const action = button.dataset.basketAction;
+  if (action === "increase") basket[index].quantity += 1;
+  if (action === "decrease") basket[index].quantity -= 1;
+  if (action === "remove" || basket[index].quantity < 1) basket.splice(index, 1);
+  saveBasket();
+});
+
+document.querySelector("#goPayment").addEventListener("click", () => {
+  if (!basket.length) {
+    toast.textContent = "Önce sepete ürün ekleyin";
+    toast.classList.add("visible");
+    window.setTimeout(() => toast.classList.remove("visible"), 2200);
+    return;
+  }
+
+  const code = `NLF-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
+  document.querySelector("#paymentCode").textContent = code;
+  document.querySelector("#paymentCodeBox").hidden = false;
+  const copyText = document.querySelector(".donation-copy p");
+  copyText.innerHTML = `Havale açıklamasına <strong>${code}</strong> yazın.`;
+  closeBasket();
+  document.querySelector("#bagis").scrollIntoView({ behavior: "smooth" });
+});
+
+document.querySelector("#copyCode").addEventListener("click", async () => {
+  const code = document.querySelector("#paymentCode").textContent;
+  await navigator.clipboard.writeText(code).catch(() => {});
+  toast.textContent = "Ödeme kodu kopyalandı";
+  toast.classList.add("visible");
+  window.setTimeout(() => toast.classList.remove("visible"), 1800);
+});
+
+renderBasket();
 
 supportOptions.forEach((option) => {
   option.addEventListener("click", () => {
