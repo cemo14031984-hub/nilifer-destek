@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ef476f" />
+    <title>Nilifer Destek | Elif Nilifer İçin Dayanışma</title>
+    <meta name="description" content="Elif Nilifer için yemek, ev ve evcil hayvan ihtiyaçlarına destek kampanyası." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="canonical" href="http://nilifereyardim/" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Ana sayfa">
+        <span class="brand-mark" aria-hidden="true">♥</span>
+        <span>Nilifer Destek</span>
+      </a>
+      <span class="domain-name">nilifereyardim</span>
+      <a class="small-button" href="#bagis">Bağış Yap</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">Dayanışma Kampanyası</span>
+          <h1>Nilifer Destek<br />birlikten doğar</h1>
+          <p>
+            Sınıf arkadaşımız Elif Nilifer'in ihtiyaçlarına destek olmak için
+            oluşturulan şeffaf bir yardım kampanyası.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#bagis">Destek Ol</a>
+            <a class="text-button" href="#ihtiyaclar">İhtiyaçları Gör</a>
+          </div>
+        </div>
+        <div class="hero-card" aria-label="Bağış bilgileri">
+          <div class="heart" aria-hidden="true">♥</div>
+          <h2>Her destek ayrı değer</h2>
+          <p>Gönderilen her destek, Elif Nilifer'in ihtiyaçları için kullanılacaktır.</p>
+        </div>
+      </section>
+
+      <section class="section" id="ihtiyaclar">
+        <div class="section-heading">
+          <span class="eyebrow">Nasıl Yardım Edebiliriz?</span>
+          <h2>Destek seçenekleri</h2>
+        </div>
+        <div class="cards">
+          <article class="card" data-card="food">
+            <div class="card-icon coral" aria-hidden="true">🍲</div>
+            <h3>Yemek desteği</h3>
+            <ul class="need-list">
+              <li><span>Sulu ev yemekleri</span><strong>110-450 TL</strong></li>
+              <li><span>Kebap, pide ve ızgara</span><strong>160-620 TL</strong></li>
+              <li><span>Hızlı yemekler</span><strong>90-520 TL</strong></li>
+              <li><span>Hamur işi ve makarna</span><strong>160-400 TL</strong></li>
+            </ul>
+            <button class="card-button" type="button" data-open="food">Yemek seçeneklerini gör</button>
+          </article>
+          <article class="card" data-card="home">
+            <div class="card-icon blue" aria-hidden="true">🏠</div>
+            <h3>Ev ihtiyacı</h3>
+            <ul class="need-list">
+              <li><span>Kamp kurulumu</span><strong>2.800-4.100 TL</strong></li>
+              <li><span>Yatak odası düzeni</span><strong>3.550-5.650 TL</strong></li>
+              <li><span>Mutfak ihtiyaçları</span><strong>7.850-12.650 TL</strong></li>
+              <li><span>Banyo ve temizlik</span><strong>7.400-11.350 TL</strong></li>
+            </ul>
+            <button class="card-button" type="button" data-open="home">Ev seçeneklerini gör</button>
+          </article>
+          <article class="card" data-card="pet">
+            <div class="card-icon yellow" aria-hidden="true">🐾</div>
+            <h3>Evcil hayvan desteği</h3>
+            <ul class="need-list">
+              <li><span>Ekonomik karışım yem</span><strong>60-110 TL</strong></li>
+              <li><span>Vitamin ve sebze destekli yem</span><strong>125-220 TL</strong></li>
+              <li><span>Profesyonel fare peleti</span><strong>250-430 TL</strong></li>
+              <li><span>Kemirme taşı, yonca ve protein</span><strong>35-160 TL</strong></li>
+            </ul>
+            <button class="card-button" type="button" data-open="pet">Evcil hayvana yardım seçenekleri</button>
+          </article>
+        </div>
+      </section>
+
+      <div class="options-modal" id="optionsModal" aria-hidden="true">
+        <div class="options-backdrop" data-close-modal></div>
+        <div class="options-dialog" role="dialog" aria-modal="true" aria-labelledby="optionsTitle">
+          <button class="close-modal" type="button" aria-label="Kapat" data-close-modal>×</button>
+          <span class="eyebrow" id="optionsEyebrow">Destek seçeneği</span>
+          <h2 id="optionsTitle">Yemek seçenekleri</h2>
+          <div class="option-grid" id="optionGrid"></div>
+        </div>
+      </div>
+
+      <section class="donation-section" id="bagis">
+        <div class="donation-copy">
+          <span class="eyebrow">Banka Havalesi</span>
+          <h2>Elif Nilifer için bağış</h2>
+          <p>Bağış açıklamasına <strong>ELIF NILIFER DESTEK</strong> yazabilirsiniz.</p>
+        </div>
+
+        <div class="donation-panel">
+          <div class="support-options" aria-label="Destek türü seçimi">
+            <button class="support-option active" type="button" data-purpose="YEMEK">
+              <span>Yemek</span><strong>20-120 TL</strong>
+            </button>
+            <button class="support-option" type="button" data-purpose="EV IHTIACI">
+              <span>Ev</span><strong>150-500 TL</strong>
+            </button>
+            <button class="support-option" type="button" data-purpose="FARE BAKIMI">
+              <span>Fare</span><strong>50-300 TL</strong>
+            </button>
+          </div>
+          <div class="recipient">
+            <span>Alıcı</span>
+            <strong>Cihan Batu Keskin</strong>
+          </div>
+          <div class="iban-row">
+            <code id="iban">TR48 7291 0654 4512 6258 11</code>
+            <button class="copy-button" id="copyIban" type="button">Kopyala</button>
+          </div>
+          <p class="warning">
+            Gönderim yapmadan önce kampanyanın yetkili kişi tarafından doğrulandığından emin olun.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Elif Nilifer için sınıf dayanışma kampanyası</p>
+      <p>Bağışla ilgili sorular için kampanya yetkilisine ulaşın.</p>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">IBAN kopyalandı</div>
+    <script src="script.js"></script>
+  </body>
+</html>
